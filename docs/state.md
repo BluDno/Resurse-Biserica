@@ -3,18 +3,17 @@
 Last updated: 2026-12-16 (day 1). Status 1 is in 1 day; see docs/roadmap.md and the criteria below.
 
 ## Done
-- Git initialized on main (no commit yet, no remote). .gitignore.
+- Git on main, pushed to https://github.com/BluDno/Resurse-Biserica. .gitignore.
 - Agent files: AGENTS.md, CLAUDE.md, docs/*, docs/specs/TEMPLATE.md, bin/check (green).
 - Project story (docs/project.md) and 5 decisions (docs/decisions.md).
-- 10 mockup drafts (.excalidraw) in docs/mockups/, not yet reviewed by the human. First commit made locally; push blocked (403, wrong GitHub account).
+- 10 mockup drafts (.excalidraw) in docs/mockups/, not yet reviewed by the human.
+- Skill write-spec (.agents/skills/write-spec).
 - Docker up (node 24.22.1, yarn 4.18.1). node_modules lives in a Docker volume (fixes EPERM symlink error).
 - Screens built (specs in docs/specs/): login, catalog with tabs, song list, song page, cart, my resources. 6 components. All commits pushed to GitHub. Human verifies in the browser at 375/1280 px.
 
 ## Next, in this order
 3. Human: review mockups in excalidraw.com (add PNG exports); verify the new screens; write ai-log entries.
-5. Skill write-spec in .agents/skills/ (+ the row in AGENTS.md already points there).
-6. Build in this order: login, catalog, song page, admin list. Per screen: spec -> plan -> code -> verify at 375/1280 px -> ai-log entry.
-7. 5+ components (SongCard, ResourceCard, YouTubePlayer, TrackRow, TabBar...), with props and emits.
+6. Next screens: admin list and forms (cut first if short), course page. Per screen: spec -> plan -> code -> verify at 375/1280 px -> ai-log entry.
 8. Publish to GitHub Pages (/deploy-pages); address in README.md.
 9. Toggl report export, ai-log >= 5 entries, presentation prep (10 min, any line can be asked).
 
