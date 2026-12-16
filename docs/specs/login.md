@@ -1,5 +1,5 @@
 # Login
-Status: draft · Owner: Mathias
+Status: approved · Owner: Mathias
 
 ## Goal
 A user signs in with e-mail and password and lands on the catalog. Mockup: docs/mockups/01-login.excalidraw.

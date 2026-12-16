@@ -1,7 +1,18 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import HomeView from './views/HomeView.vue'
+import { currentUser } from './auth.js'
+import CatalogView from './views/CatalogView.vue'
+import LoginView from './views/LoginView.vue'
 
-export default createRouter({
+const router = createRouter({
   history: createWebHashHistory(),
-  routes: [{ path: '/', component: HomeView }],
+  routes: [
+    { path: '/', component: CatalogView },
+    { path: '/login', component: LoginView },
+  ],
 })
+
+router.beforeEach((to) => {
+  if (!currentUser.value && to.path !== '/login') return '/login'
+})
+
+export default router

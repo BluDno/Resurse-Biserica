@@ -12,6 +12,7 @@ Last updated: 2026-12-16 (day 1). Status 1 is in 1 day; see docs/roadmap.md and 
 
 ## Next, in this order
 1. Human: start Toggl, create the GitHub repo and give the URL. First commit (scaffold) is waiting.
+3. Login screen built (docs/specs/login.md); human verifies at 375/1280 px. Next spec: catalog.
 3. Mockups: first drafts generated in docs/mockups/ (10 screens). Human corrects them in excalidraw.com, adds PNG exports.
 5. Skill write-spec in .agents/skills/ (+ the row in AGENTS.md already points there).
 6. Build in this order: login, catalog, song page, admin list. Per screen: spec -> plan -> code -> verify at 375/1280 px -> ai-log entry.
