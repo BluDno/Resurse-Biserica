@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# One command, one answer: green or red, and what to fix.
+cd "$(dirname "$0")/.." || exit 1
+problems=0
+fail() { echo "FAIL $1"; problems=$((problems+1)); }
+ok() { echo "ok   $1"; }
+
+# AGENTS.md: small, no TODO
+lines=$(wc -l < AGENTS.md)
+[ "$lines" -le 40 ] && ok "AGENTS.md: $lines lines (target: 40 or fewer)" || fail "AGENTS.md has $lines lines (target: 40 or fewer)"
+grep -q TODO AGENTS.md && fail "AGENTS.md still has TODO lines" || ok "AGENTS.md: no TODO"
+
+# every doc has a row in AGENTS.md
+for f in docs/*.md; do
+  grep -q "$f" AGENTS.md && ok "$f is in AGENTS.md" || fail "$f has no row in AGENTS.md"
+done
+
+# skills: folder name = name field
+for d in .agents/skills/*/; do
+  [ -d "$d" ] || continue
+  n=$(basename "$d")
+  grep -q "^name: $n$" "$d/SKILL.md" 2>/dev/null && ok "skill $n" || fail "skill $n: missing SKILL.md or name does not match folder"
+done
+
+# project: build in the container (only once the project has a package with scripts)
+if grep -q '"build"' package.json; then
+  if docker compose exec -T app yarn build >/dev/null 2>&1; then ok "yarn build"; else fail "yarn build (is the container up? docker compose up -d)"; fi
+else
+  echo "skip yarn build (no build script yet)"
+fi
+
+[ "$problems" -eq 0 ] && echo "bin/check: green" || { echo "bin/check: $problems problem(s) to fix"; exit 1; }
