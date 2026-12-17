@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-16 (evening). Status 1 is tomorrow; see docs/roadmap.md and the criteria below.
+Last updated: 2026-12-17. Status 1 is tomorrow; see docs/roadmap.md and the criteria below.
 
 ## Done
 - Git on main, pushed to https://github.com/BluDno/Resurse-Biserica. .gitignore.
@@ -18,7 +18,7 @@ Last updated: 2026-12-16 (evening). Status 1 is tomorrow; see docs/roadmap.md an
 
 ## Next, in this order
 1. Human: confirm the Actions run is green and https://bludno.github.io/Resurse-Biserica/ opens.
-2. Human: write ai-log entries (>= 5; the agent never edits docs/ai-log.md).
+2. ~~Human: write ai-log entries~~ Done (5 entries written by the human, 2026-12-17; the agent never edits docs/ai-log.md).
 3. Human: Toggl project, timers, exported report (shown to the teacher, not kept in the repo).
 4. Presentation prep (10 min, any line can be asked); agent explains the code on 2026-12-17.
 
