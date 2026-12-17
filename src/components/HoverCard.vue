@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
+import { audioBlocked } from '../preview.js'
 
 // One card for the whole app: photo (if any) or solid color, big white title.
 // On hover the card tilts toward the mouse and lifts; the title floats above it in 3D.
@@ -10,6 +11,7 @@ const props = defineProps({
   to: { type: String, default: null },
   href: { type: String, default: null },
   tall: { type: Boolean, default: false },
+  preview: { type: String, default: null }, // mp3 url, played once while hovering
 })
 
 const tag = computed(() => (props.to ? 'RouterLink' : props.href ? 'a' : 'div'))
@@ -38,12 +40,53 @@ function onMove(event) {
   const py = (event.clientY - box.top) / box.height - 0.5
   tilt.value = { x: -py * 10, y: px * 10 }
 }
+const FADE_MS = 600
+let audio = null
+let fadeTimer = null
+
+function stopFade() {
+  clearInterval(fadeTimer)
+  fadeTimer = null
+}
+function startPreview() {
+  if (!props.preview) return
+  stopFade()
+  if (!audio) audio = new Audio(props.preview) // no loop: it stops when the clip ends
+  audio.volume = 1
+  audio.currentTime = 0
+  // The browser may refuse until the visitor has clicked somewhere on the page; ignore that.
+  audio.play().then(
+    () => { audioBlocked.value = false },
+    (error) => { if (error.name === 'NotAllowedError') audioBlocked.value = true },
+  )
+}
+function fadeOutPreview() {
+  if (!audio || audio.paused) return
+  stopFade()
+  const step = audio.volume / (FADE_MS / 30)
+  fadeTimer = setInterval(() => {
+    if (audio.volume - step <= 0) {
+      stopFade()
+      audio.pause()
+      audio.volume = 1
+    } else {
+      audio.volume -= step
+    }
+  }, 30)
+}
+onBeforeUnmount(() => {
+  stopFade()
+  audio?.pause()
+})
+
 function onEnter() {
   hovering.value = true
+  startPreview()
 }
 function onLeave() {
   hovering.value = false
   tilt.value = { x: 0, y: 0 }
+  fadeOutPreview()
 }
 </script>
 

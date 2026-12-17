@@ -11,6 +11,9 @@ function byName(files) {
   return map
 }
 
+const previews = import.meta.glob('./assets/previews/*.mp3', { eager: true, query: '?url', import: 'default' })
+
+const previewMap = byName(previews)
 const pdfMap = byName(pdfs)
 const imageMap = byName(images)
 
@@ -26,6 +29,11 @@ export function slugify(text) {
 // partituri/<slug>.pdf
 export function pdfFor(title) {
   return pdfMap[slugify(title)] ?? null
+}
+
+// previews/<name>.mp3 (same name as the card image)
+export function previewFor(name) {
+  return previewMap[name] ?? null
 }
 
 // images/<name>.jpg (name is the slug of the card title, or an explicit name)
